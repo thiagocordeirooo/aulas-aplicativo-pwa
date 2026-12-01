@@ -33,9 +33,18 @@ export const loginUsuario = (usuario) => {
     throw new Error("Email ou senha inválidos.");
   }
 
-  salvarNoLocalStorage("usuarioLogado", usuarioEncontrado);
+  salvarNoLocalStorage("usuarioLogado", usuarioEncontrado.id);
 };
 
 export const buscarUsuarioLogado = () => {
-  return buscarNoLocalStorage("usuarioLogado");
+  const idUsuarioLogado = buscarNoLocalStorage("usuarioLogado");
+  const todosUsuarios = buscarNoLocalStorage("usuarios") || [];
+
+  return (
+    todosUsuarios.find((usuario) => usuario.id === idUsuarioLogado) || null
+  );
+};
+
+export const logoutUsuario = () => {
+  localStorage.removeItem("usuarioLogado");
 };

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import BotaoCustomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
 import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizado";
 import Principal from "../../componentes/Principal/Principal";
@@ -8,7 +8,6 @@ import { toast } from "react-toastify";
 import { loginUsuario } from "../../servicos/usuarios.servico";
 
 function PaginaLogin() {
-  const navigate = useNavigate();
   const [formLogin, setFormLogin] = useState({
     email: "",
     senha: "",
@@ -21,7 +20,7 @@ function PaginaLogin() {
       }
 
       loginUsuario(formLogin);
-      navigate("/lista-produtos");
+      window.location.href = "/";
     } catch (error) {
       toast.error(error.message);
     }

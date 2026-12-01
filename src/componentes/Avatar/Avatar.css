@@ -8,3 +8,9 @@
   justify-content: center;
   color: var(--cor-texto-claro);
 }
+
+.Avatar_root img {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+}

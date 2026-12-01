@@ -1,5 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { buscarUsuarioLogado } from "./servicos/usuarios.servico";
+import Cabecalho from "./componentes/Cabecalho/Cabecalho";
+import Rodape from "./componentes/Rodape/Rodape";
 
 function ValidarAutenticacao() {
   const usuarioLogado = buscarUsuarioLogado();
@@ -9,7 +11,11 @@ function ValidarAutenticacao() {
     return null;
   }
 
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+    </>
+  );
 }
 
 export default ValidarAutenticacao;

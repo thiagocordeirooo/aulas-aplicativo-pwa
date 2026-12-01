@@ -13,8 +13,12 @@ function Avatar(props) {
   }
 
   return (
-    <div className="Avatar_root">
-      {primeiraLetraPrimeiroNome + primeiraLetraUltimoNome}
+    <div
+      className="Avatar_root"
+      style={{ width: props.tamanho, height: props.tamanho }}
+    >
+      {props.imagem && <img src={props.imagem} alt="Avatar" />}
+      {!props.imagem && primeiraLetraPrimeiroNome + primeiraLetraUltimoNome}
     </div>
   );
 }
