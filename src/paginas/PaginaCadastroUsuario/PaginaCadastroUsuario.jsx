@@ -4,8 +4,12 @@ import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizad
 import Principal from "../../componentes/Principal/Principal";
 import { toast } from "react-toastify";
 import { novoUsuario } from "../../servicos/usuarios.servico";
+import validarEmail from "../../utils/validarEmail";
+import { useNavigate } from "react-router-dom";
 
 function PaginaCadastroUsuario() {
+  const navigate = useNavigate();
+
   const [formUsuario, setFormUsuario] = useState({
     nome: "",
     email: "",
@@ -20,17 +24,20 @@ function PaginaCadastroUsuario() {
         !formUsuario.email.trim() ||
         !formUsuario.senha.trim()
       ) {
-        toast.error("Preencha todos os campos.");
-        return;
+        throw new Error("Preencha todos os campos.");
+      }
+
+      if (!validarEmail(formUsuario.email)) {
+        throw new Error("Email inválido.");
       }
 
       if (formUsuario.senha !== formUsuario.confirmarSenha) {
-        toast.error("As senhas não coincidem.");
-        return;
+        throw new Error("As senhas não coincidem.");
       }
 
       novoUsuario(formUsuario);
       toast.success("Usuário cadastrado com sucesso!");
+      navigate("/login");
     } catch (error) {
       toast.error(error.message);
     }

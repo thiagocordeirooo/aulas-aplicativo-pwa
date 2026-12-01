@@ -1,0 +1,19 @@
+.PaginaLogin_titulo {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.PaginaLogin_logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+}
+
+.PaginaLogin_link_cadastro {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.PaginaLogin_link_cadastro > a {
+  color: var(--cor-secundaria);
+}
