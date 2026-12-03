@@ -5,6 +5,7 @@ import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizad
 import Principal from "../../componentes/Principal/Principal";
 import {
   formatarComMascara,
+  MASCARA_CEP,
   MASCARA_CPF,
   MASCARA_TELEFONE,
 } from "../../utils/formatarComMascara";
@@ -13,6 +14,7 @@ import validarCPF from "../../utils/validarCPF";
 import validarEmail from "../../utils/validarEmail";
 import { buscarClientes, salvarCliente } from "../../servicos/clientes.servico";
 import { useNavigate, useParams } from "react-router-dom";
+import axios from "axios";
 
 function PaginaCadastroCliente() {
   const navigate = useNavigate();
@@ -23,6 +25,11 @@ function PaginaCadastroCliente() {
     dataNascimento: "",
     telefone: "",
     cpf: "",
+    cep: "",
+    rua: "",
+    bairro: "",
+    cidade: "",
+    estado: "",
   });
 
   const params = useParams();
@@ -58,10 +65,73 @@ function PaginaCadastroCliente() {
     navigate("/lista-clientes");
   };
 
+  const buscarCEP = async () => {
+    try {
+      const resposta = await axios.get(
+        `https://viacep.com.br/ws/${formCliente.cep}/json/`,
+      );
+
+      setFormCliente({
+        ...formCliente,
+        rua: resposta.data.logradouro,
+        bairro: resposta.data.bairro,
+        cidade: resposta.data.localidade,
+        estado: resposta.data.estado,
+      });
+    } catch (error) {}
+  };
+
   const titulo = formCliente.id ? "Editar Cliente" : "Novo Cliente";
 
   return (
     <Principal titulo={titulo} voltarPara="/">
+      <div style={{ display: "flex", gap: 16 }}>
+        <CampoCustomizado
+          label="CEP"
+          value={formCliente.cep}
+          onChange={(e) =>
+            setFormCliente({
+              ...formCliente,
+              cep: formatarComMascara(e.target.value, MASCARA_CEP),
+            })
+          }
+          onBlur={buscarCEP}
+        />
+
+        <CampoCustomizado
+          label="Bairro"
+          value={formCliente.bairro}
+          onChange={(e) =>
+            setFormCliente({ ...formCliente, bairro: e.target.value })
+          }
+        />
+      </div>
+
+      <CampoCustomizado
+        label="Rua"
+        value={formCliente.rua}
+        onChange={(e) =>
+          setFormCliente({ ...formCliente, rua: e.target.value })
+        }
+      />
+      <div style={{ display: "flex", gap: 16 }}>
+        <CampoCustomizado
+          label="Cidade"
+          value={formCliente.cidade}
+          onChange={(e) =>
+            setFormCliente({ ...formCliente, cidade: e.target.value })
+          }
+        />
+
+        <CampoCustomizado
+          label="Estado"
+          value={formCliente.estado}
+          onChange={(e) =>
+            setFormCliente({ ...formCliente, estado: e.target.value })
+          }
+        />
+      </div>
+      <hr />
       <CampoCustomizado
         label="Nome"
         value={formCliente.nome}
